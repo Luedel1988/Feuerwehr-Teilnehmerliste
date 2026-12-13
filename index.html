@@ -22,7 +22,7 @@ const roster=[['Testperson', '01'], ['Testperson', '02'], ['Testperson', '03'], 
 const roles=['','E','G','M','A','X'];const vehicles=['HLF','TLF','ELW'];let assignments={};let saved=[];try{assignments=JSON.parse(localStorage.getItem('spadenAssignments')||'{}');saved=JSON.parse(localStorage.getItem('spadenReports')||'[]')}catch(e){}
 const $=id=>document.getElementById(id);function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2300)}
 function checks(id,items,name){$(id).innerHTML=items.map((x,i)=>`<label class="check"><input type="checkbox" name="${name}" value="${x}"><span>${x}</span></label>`).join('')}
-checks('dutyChecks',['Übungsdienst','Wartungsdienst','Funkübung','Atemschutzübung'],'duty');
+checks('dutyChecks',['Übungsdienst','Wartungsdienst','Funkübung','Atemschutzübung','Einsatz'],'duty');
 function isIncident(){return ['Brandeinsatz','Hilfeleistung','Sonstiger Einsatz'].includes($('incidentType').value)}
 function updateReportMode(){const incident=isIncident();$('incidentDetails').classList.toggle('hidden',!incident);$('incidentOtherWrap').classList.toggle('hidden',$('incidentType').value!=='Sonstiger Einsatz');$('descriptionLabel').textContent=incident?'Einsatzverlauf / besondere Vorkommnisse / Maßnahmen':'Dienstverlauf / besondere Vorkommnisse / Material';$('officerLabel').textContent=incident?'Name Einsatzleiter':'Name Diensthabender';$('town').value=$('town').value||'Spaden'}
 $('incidentType').addEventListener('change',updateReportMode);updateReportMode();
